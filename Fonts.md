@@ -72,8 +72,21 @@ First of all, which one of these two?
 That is why we used this algorithm:
 
 1. Find bundle where the fonts are stored and url to them
+  ```swift
+  let bundle = Bundle(path: path),
+  let fontURL = bundle.url(forResource: fontName, withExtension: fontExtension)
+  ```
 2. Create `CGDataProvider` instance to provide CoreGraphics data
+  ```swift
+  let fontDataProvider = CGDataProvider(url: fontURL as CFURL) 
+  ```
 3. Create `CGFont` instance
+  ```swift
+  let font = CGFont(fontDataProvider)
+  ```
 4. And then (optionally) define the result of registering font with `CTFontManagerRegisterGraphicsFont` method.
+  ```swift
+  let success = CTFontManagerRegisterGraphicsFont(font, &error)
+  ```
 
 Full code is described [here](https://github.com/iCookbook/Resources/blob/master/Resources/Fonts/Fonts.swift) on line 134
